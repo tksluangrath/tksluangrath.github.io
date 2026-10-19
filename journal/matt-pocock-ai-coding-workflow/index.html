@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add('js');addEventListener('load',function(){setTimeout(function(){if(!document.body.classList.contains('is-loaded')){document.body.classList.add('is-loaded');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-visible')});}},1500);});</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <title>Matt Pocock's AI Coding Workflow - Journal - Terrance Luangrath</title>
+  <meta name="description" content="I watched Matt Pocock's video on his agent skills workflow. The idea that stuck: make the AI interview you before it writes any code, and never let it review its own work.">
+  <link rel="canonical" href="https://tksluangrath.github.io/journal/matt-pocock-ai-coding-workflow/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Matt Pocock's AI Coding Workflow">
+  <meta property="og:description" content="I watched Matt Pocock's video on his agent skills workflow. The idea that stuck: make the AI interview you before it writes any code, and never let it review its own work.">
+  <meta property="og:url" content="https://tksluangrath.github.io/journal/matt-pocock-ai-coding-workflow/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Matt Pocock's AI Coding Workflow">
+  <meta name="twitter:description" content="I watched Matt Pocock's video on his agent skills workflow. The idea that stuck: make the AI interview you before it writes any code, and never let it review its own work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.min.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand anim-item anim-item--down" href="/" aria-label="Terrance Luangrath, home"><img src="/assets/img/ghost-256.png" alt="" width="32" height="32" class="nav__logo"></a>
+      <ul class="nav__links">
+        <li><a class="nav__link anim-item anim-item--down" href="/projects/">Work</a></li>
+        <li><a class="nav__link nav__link--active anim-item anim-item--down" href="/journal/">Journal</a></li>
+        <li><a class="nav__link anim-item anim-item--down" href="/about/">About</a></li>
+        <li><a class="nav__link anim-item anim-item--down" href="/about/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <p class="reveal"><a class="links-row__item" href="/journal/">← Back to Journal</a></p>
+
+        <article class="article" style="margin-top:var(--space-5)">
+          <h1 class="article__title reveal">Matt Pocock's AI Coding Workflow</h1>
+          <p class="eyebrow rail reveal" style="margin-bottom:var(--space-6)">OCTOBER 19, 2026 · Engineering</p>
+
+          <p class="article__hook">I watched Matt Pocock's <a href="https://www.youtube.com/watch?v=Q3uuE2adUT8">video on his AI coding workflow</a>, which covers version 1.3 of his open-source agent skills repo. I'm starting a role as an AI Agent & Workflow Developer, so I wanted to see how someone who uses coding agents every day runs them.</p>
+<section class="article__section reveal">
+<h2 class="article__heading">The problem</h2>
+<p>Ask an AI agent for a "pause subscription" button and it writes the code fast, but it guesses the business logic. What happens if someone pauses after their coffee bag is already packed? Does billing stop today or at the end of the month? The agent picks an answer and keeps going.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">Grill me</h2>
+<p>The first step is a skill called Grill Me. Before writing any code, the agent interviews me. It treats the feature as a decision tree: the feature is the root, and each open question (billing timing, already-packed orders, how long a pause can last) is a branch. It only asks about the decisions whose parent choices are already settled, which he calls the frontier, and it won't write code until the frontier is empty.</p>
+<p>The questions come in numbered rounds, and each one includes the agent's recommended answer, so I can reply "yes, yes, no, end of the month" instead of writing paragraphs. For things that can't be answered in words, like what a screen should look like, the agent builds a few throwaway prototypes in a fresh session. I click through them, pick one, and the answer goes back into the interview.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">A shared glossary</h2>
+<p>A variant, Grill with Docs, writes the project's terms into a glossary in the repo as the interview goes. That stops the agent from calling the same thing a "pause," a "freeze," and a "hold." If a message is confusing, typing "wait what" makes it restate its last point in plain English using the glossary's terms.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">Small tickets, fresh sessions</h2>
+<p>Once the plan is settled, it gets cut into small tickets, and each ticket runs in its own fresh chat from start to finish. Handing the agent a huge feature all at once is where its output gets worse.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">Review by someone else</h2>
+<p>The agent that wrote the code never reviews it, since it tends to think its own work is fine. Two fresh reviewer agents do that instead: one checks that the code matches what I asked for, and the other looks for code smells and standards violations.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">Retro</h2>
+<p>When the feature is done, I type <code>retro</code>. The agent looks back at where it struggled, like spending ten minutes hunting for a file, and suggests a rule update or a lint check so it doesn't repeat the mistake.</p>
+</section>
+<section class="article__section reveal">
+<h2 class="article__heading">What I took from it</h2>
+<p>His framing is that I'm the general and the AI is a fast sergeant: it does the typing, and I make the strategic calls. The interview step is the part I'd copy first, because it surfaces decisions I'd otherwise only find after the code was written.</p>
+<p>I haven't tried the skills yet. I want to run Grill Me on my next feature, before I let an agent write anything.</p>
+</section>
+
+
+          <div class="tag-list reveal" style="margin-top:var(--space-6)"><span class="tag">Engineering</span></div>
+
+          <div class="links-row reveal">
+            <a class="links-row__item" href="/journal/">← Back to Journal</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="footer__note">Terrance Luangrath - Washington, DC Metro Area</span>
+      <div class="footer__links">
+        <a class="footer__link" href="https://github.com/tksluangrath" target="_blank" rel="noopener">GitHub</a>
+        <a class="footer__link" href="https://huggingface.co/tksluangrath" target="_blank" rel="noopener">Hugging Face</a>
+        <a class="footer__link" href="https://www.linkedin.com/in/terranceluangrath/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="footer__link" href="mailto:tksluangrath@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
