@@ -6,7 +6,7 @@ tags:
   - Career
 ---
 
-I finished DataCamp's [Unsupervised Learning in Python](https://www.datacamp.com/) course, the second course on the way to the [Associate AI Engineer for Data Scientists](/journal/practicing-supervised-learning-with-scikit-learn/) track. Clustering, hierarchical clustering, PCA, and NMF were all familiar ground from grad school. Working through them again in scikit-learn, exercise by exercise, was the point.
+I finished DataCamp's [Unsupervised Learning in Python](https://www.datacamp.com/) course, the second course on the way to the [Associate AI Engineer for Data Scientists](/journal/refreshing-supervised-learning-with-scikit-learn/) track. Clustering, hierarchical clustering, PCA, and NMF were all familiar ground from grad school. Working through them again in scikit-learn, exercise by exercise, was the point.
 
 ![Unsupervised Learning in Python course completion badge](/assets/img/datacamp_unsupervised_learning_badge.png)
 

@@ -152,7 +152,7 @@ function slugFromFilename(filename) {
 
 const HEAD_FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="/assets/css/site.min.css">
   <script src="/assets/js/main.js" defer></script>`;
 
@@ -211,7 +211,11 @@ ${LOAD_SCRIPT}
   <meta property="og:title" content="${data.title}">
   <meta property="og:description" content="${data.description}">
   <meta property="og:url" content="${canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Terrance Luangrath">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${data.title}">
   <meta name="twitter:description" content="${data.description}">
 ${HEAD_FONTS}
@@ -276,6 +280,15 @@ ${LOAD_SCRIPT}
   <title>Journal - Terrance Luangrath</title>
   <meta name="description" content="A collection of things I've learned, built, and explored - fine-tuning notes, engineering lessons, and the thinking behind the projects.">
   <link rel="canonical" href="${SITE_URL}/journal/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Journal - Terrance Luangrath">
+  <meta property="og:description" content="A collection of things I've learned, built, and explored - fine-tuning notes, engineering lessons, and the thinking behind the projects.">
+  <meta property="og:url" content="${SITE_URL}/journal/">
+  <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Terrance Luangrath">
+  <meta name="twitter:card" content="summary_large_image">
 ${HEAD_FONTS}
 </head>
 <body>

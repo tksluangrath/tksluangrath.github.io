@@ -7,9 +7,19 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Investment Portfolio Analytics - Terrance Luangrath</title>
   <meta name="description" content="A portfolio analytics project tracking performance, attribution, and risk against historical market data. Python pulls and processes; Tableau visualizes.">
+  <link rel="canonical" href="https://tksluangrath.github.io/projects/investment-portfolio-analytics/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Investment Portfolio Analytics - Terrance Luangrath">
+  <meta property="og:description" content="A portfolio analytics project tracking performance, attribution, and risk against historical market data. Python pulls and processes; Tableau visualizes.">
+  <meta property="og:url" content="https://tksluangrath.github.io/projects/investment-portfolio-analytics/">
+  <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Terrance Luangrath">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="/assets/css/site.min.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
@@ -61,11 +71,11 @@
             <p>It pulls historical adjusted closing prices from Yahoo Finance through the yfinance library, then runs against simulated holdings with randomized share counts and cost basis, so the workflow looks and behaves like the real thing without exposing any actual positions. The processing writes clean CSVs that feed an interactive Tableau dashboard for exploring performance over time.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">The interesting part was not the dashboard.<small>It was deciding what a finance team needs to see versus what just looks impressive.</small></blockquote>
+          <blockquote class="pull-quote reveal">Most of the work was deciding what to leave out.<small>A finance team needs a few useful views, not every chart that looks good in a demo.</small></blockquote>
 
           <section class="article__section reveal">
             <h2 class="article__heading">What a finance team actually needs to see</h2>
-            <p>I built it in phases, valuation and performance first, then risk on top. The genuinely interesting problem was separating signal from decoration: a dashboard can hold a dozen charts that impress in a demo and help no one make a decision. Figuring out the handful of views a team would actually use shaped what got built and what got cut.</p>
+            <p>I built it in phases: valuation and performance first, then risk on top. You can fill a dashboard with a dozen charts that look great in a demo and don't help anyone make a decision, so I kept asking which views a team would actually use. That decided what got built and what got cut.</p>
           </section>
 
           <div class="tag-list reveal">

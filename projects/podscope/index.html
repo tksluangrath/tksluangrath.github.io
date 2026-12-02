@@ -7,9 +7,19 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Podscope - Terrance Luangrath</title>
   <meta name="description" content="A local, zero-cost multi-video NLP pipeline: transcribe YouTube videos, segment by topic, summarize two ways, extract entities, and graph what recurs across videos.">
+  <link rel="canonical" href="https://tksluangrath.github.io/projects/podscope/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Podscope - Terrance Luangrath">
+  <meta property="og:description" content="A local, zero-cost multi-video NLP pipeline: transcribe YouTube videos, segment by topic, summarize two ways, extract entities, and graph what recurs across videos.">
+  <meta property="og:url" content="https://tksluangrath.github.io/projects/podscope/">
+  <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Terrance Luangrath">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="/assets/css/site.min.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
@@ -50,7 +60,7 @@
 
           <section class="article__section reveal">
             <h2 class="article__heading">An adaptive threshold instead of a fixed one</h2>
-            <p>Topic segmentation runs first, grouping contiguous transcript segments by embedding similarity. Instead of one fixed similarity cutoff, each video gets its own threshold - <code>mean + std_multiplier × stdev</code> of that video's own adjacent-segment distances - because a short conversational clip and a long-form narration have genuinely different similarity distributions, and a single fixed cutoff either over-splits one or under-splits the other. Abstractive summarization then runs once per topic group rather than once per raw ASR segment, so the local Ollama model sees a full topic's worth of dialogue instead of a disconnected fragment.</p>
+            <p>Topic segmentation runs first, grouping contiguous transcript segments by embedding similarity. Instead of one fixed similarity cutoff, each video gets its own threshold - <code>mean + std_multiplier × stdev</code> of that video's own adjacent-segment distances - because a short conversational clip and a long-form narration have different similarity distributions, and a single fixed cutoff either over-splits one or under-splits the other. Abstractive summarization then runs once per topic group rather than once per raw ASR segment, so the local Ollama model sees a full topic's worth of dialogue instead of a disconnected fragment.</p>
           </section>
 
           <blockquote class="pull-quote reveal">Transcription, topic segmentation, dual summarization, NER - no paid APIs.<small>faster-whisper and a local Ollama model do the work a hosted API usually would.</small></blockquote>

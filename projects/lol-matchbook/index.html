@@ -7,9 +7,19 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>LoL Matchbook - Terrance Luangrath</title>
   <meta name="description" content="A local, rank-aware League of Legends matchup assistant that auto-detects your champ-select pick and answers from a precomputed lookup table in under 200ms - no live generation during the 30-second pick timer.">
+  <link rel="canonical" href="https://tksluangrath.github.io/projects/lol-matchbook/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LoL Matchbook - Terrance Luangrath">
+  <meta property="og:description" content="A local, rank-aware League of Legends matchup assistant that auto-detects your champ-select pick and answers from a precomputed lookup table in under 200ms - no live generation during the 30-second pick timer.">
+  <meta property="og:url" content="https://tksluangrath.github.io/projects/lol-matchbook/">
+  <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Terrance Luangrath">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="/assets/css/site.min.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
@@ -66,7 +76,7 @@
 
           <section class="article__section reveal">
             <h2 class="article__heading">A fine-tuned model for the part that has to be live</h2>
-            <p>Follow-up questions in the chat panel (<code>/ask</code>) can't be precomputed, since there's no way to know what someone will type. That path runs a LoRA-adapted small model through <code>llama-cpp-python</code>'s GGUF serving, quantized and kept on CPU on purpose so it stays safe to run alongside the game instead of reaching for the same GPU the precompute batch job needs. Getting this working on Windows turned into its own side quest: <code>llama-cpp-python</code> has no prebuilt Windows wheel, so the full backend has to run under WSL2 with a real Ubuntu userspace (Docker Desktop's built-in WSL VM doesn't count). Even that wasn't straightforward &mdash; a fresh Ubuntu install shipped a Python too new for <code>vllm</code> and <code>torch</code> to install against.</p>
+            <p>Follow-up questions in the chat panel (<code>/ask</code>) can't be precomputed, since there's no way to know what someone will type. That path runs a LoRA-adapted small model through <code>llama-cpp-python</code>'s GGUF serving, quantized and kept on CPU on purpose so it stays safe to run alongside the game instead of reaching for the same GPU the precompute batch job needs. Getting this working on Windows turned into its own side quest: <code>llama-cpp-python</code> has no prebuilt Windows wheel, so the full backend has to run under WSL2 with a real Ubuntu userspace (Docker Desktop's built-in WSL VM doesn't count). Even that wasn't simple. A fresh Ubuntu install shipped a Python too new for <code>vllm</code> and <code>torch</code> to install against.</p>
           </section>
 
           <section class="article__section reveal">

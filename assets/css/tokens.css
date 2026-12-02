@@ -1,38 +1,37 @@
 /* ============================================================================
-   tokens.css — Jade Tones by the Water design system, single source of truth.
+   tokens.css — Warm paper design system, single source of truth.
    Every hex value the site uses lives here. No implementation file below this
    one is permitted to hardcode a color. Typography, spacing, motion, and the
    background texture all resolve from the custom properties defined on :root.
    ============================================================================ */
 
 :root {
-  /* --- Jade Tones by the Water palette (fixed contract) ------------------
-     Backgrounds and the border swatch are raw from the reference palette
-     (Deep Pine #3b584b, Mist Green #52796c, Sage Green #819b85, Sand
-     Olive #c3c0aa, Oat Milk #efeada). Text and accent are ink shades
-     darkened from Deep Pine and Mist Green until they clear WCAG AA
-     (4.5:1) against Oat Milk AND Sand Olive, the two backgrounds body
-     copy actually sits on — text-secondary/muted needed a second darkening
-     pass past the first cut, which only cleared Oat Milk. Sage Green
-     (surface-raised) is a mid-tone and is used for borders/dividers only;
-     no text or fill ever sits directly on it as a background. ---------- */
-  --color-bg:             #efeada;  /* Oat Milk — page background              */
-  --color-surface:        #c3c0aa;  /* Sand Olive — card / panel surface       */
-  --color-surface-raised: #819b85;  /* Sage Green — border/divider color only  */
-  --color-accent:         #426156;  /* Deep Mist — CTAs, links                 */
-  --color-accent-soft:    #52796c;  /* Mist Green — accent hover               */
-  --color-text-primary:   #324b40;  /* Deep Pine Ink — body copy               */
-  --color-text-secondary: #39534b;  /* Deep Mist Ink — captions, metadata      */
-  --color-text-muted:     #445246;  /* Muted Pine — placeholders, disabled     */
+  /* --- Warm paper palette ------------------------------------------------
+     Cream paper backgrounds, near-black warm ink, and one clay accent.
+     Contrast checked against the page background and the card surface:
+     primary 15:1, secondary 8:1, muted 5.9:1, accent 4.5:1 or better on
+     both, and white text on the accent button is 5:1. The bright clay
+     (--color-clay) is decorative only and never carries small text. ------ */
+  --color-bg:             #f5f4ed;  /* Paper - page background                 */
+  --color-surface:        #fbfaf6;  /* Card / panel surface                    */
+  --color-surface-sunk:   #ece9df;  /* Code blocks, scrolled nav, footer       */
+  --color-surface-raised: #ddd8ca;  /* Borders and dividers only               */
+  --color-accent:         #b4532f;  /* Clay ink - links, CTAs                  */
+  --color-accent-soft:    #9a4527;  /* Darker clay - hover                     */
+  --color-clay:           #d97757;  /* Decorative clay - dots, rules, marks    */
+  --color-on-accent:      #ffffff;  /* Text on accent fills                    */
+  --color-text-primary:   #1f1e1d;  /* Ink - body copy                         */
+  --color-text-secondary: #4a4844;  /* Captions, metadata                      */
+  --color-text-muted:     #605e59;  /* Placeholders, disabled                  */
 
   /* --- Type families ---------------------------------------------------- */
-  /* Display: Fraunces, a variable serif carrying optical "tics" that read
-     like a scientific atlas plate. Body: IBM Plex Sans, an engineered
-     technical face readable at 16px on dark. Mono: IBM Plex Mono, the
-     instrument readout that carries every number and eyebrow. */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body:    "IBM Plex Sans", "Segoe UI", Helvetica, sans-serif;
-  --font-mono:    "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+  /* Display: Source Serif 4, a calm book serif for headings. Body/UI: Inter.
+     Mono: JetBrains Mono, kept to small labels and code. All three are
+     SIL Open Font License fonts served by Google Fonts. */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:    "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-ui:      var(--font-body);
+  --font-mono:    "JetBrains Mono", "SF Mono", ui-monospace, monospace;
 
   /* --- Type scale (min 5 steps) ---------------------------------------- */
   --text-xs:   0.75rem;   /* caption, tags                                   */
@@ -52,8 +51,8 @@
   /* --- Weight map (optical, never decorative) -------------------------- */
   --weight-body:    400;
   --weight-label:   500;
-  --weight-display: 700;
-  --weight-heavy:   900;
+  --weight-display: 500;
+  --weight-heavy:   500;
 
   /* --- Spacing scale (4px base, 8 steps) ------------------------------- */
   --space-1: 4px;
@@ -68,10 +67,10 @@
 
   /* --- Component tokens ------------------------------------------------- */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
   --radius-pill: 9999px;
-  --shadow-card: 0 2px 12px rgba(51, 51, 31, 0.05);
+  --shadow-card: 0 2px 12px rgba(31, 30, 29, 0.06);
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease-out;
   --transition-reveal: 600ms cubic-bezier(0.16, 1, 0.3, 1);
