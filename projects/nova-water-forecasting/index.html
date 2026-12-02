@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>NoVA Data Center Water Forecasting - Terrance Luangrath</title>
-  <meta name="description" content="Annual water demand and cost forecast for the Northern Virginia data-center corridor, 2000-2030. Point forecasts clear a 5-6% error bar; the 90% prediction intervals don't, and the project says so instead of hiding it.">
+  <meta name="description" content="This project builds on my paper about the Digital Gateway data center fight. The paper argued that water use is often overlooked in AI governance, and this project forecasts it.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/nova-water-forecasting/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NoVA Data Center Water Forecasting - Terrance Luangrath">
-  <meta property="og:description" content="Annual water demand and cost forecast for the Northern Virginia data-center corridor, 2000-2030. Point forecasts clear a 5-6% error bar; the 90% prediction intervals don't, and the project says so instead of hiding it.">
+  <meta property="og:description" content="This project builds on my paper about the Digital Gateway data center fight. The paper argued that water use is often overlooked in AI governance, and this project forecasts it.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/nova-water-forecasting/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -55,11 +55,11 @@
 
         <article class="article">
           <h1 class="article__title reveal">NoVA Data Center Water Forecasting</h1>
-          <p class="article__hook reveal">A companion piece to my paper on the Digital Gateway data center fight: instead of arguing that water use is a governance blind spot, this forecasts it. Annual water demand and cost for Loudoun and Prince William counties, 2000-2030, from three models validated by walk-forward backtesting. The point forecast clears its accuracy bar. The 90% prediction interval doesn't, and every number in the output says so.</p>
+          <p class="article__hook reveal">This project builds on my paper about the Digital Gateway data center fight. The paper argued that water use is often overlooked in AI governance, and this project forecasts it. It covers yearly water demand and cost for Loudoun and Prince William counties from 2000 to 2030, using three models tested with walk-forward backtesting. The main forecast met its accuracy target, but the 90% prediction interval did not, and the results say that clearly.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The target metric was wrong before any model ran</h2>
-            <p>The obvious data source, USGS public-supply withdrawal, gave only 4 real years per county and, for Prince William, folded in Fairfax Water's regional Occoquan withdrawal at roughly 2.5x actual county deliveries. I replaced it with water actually delivered, hand-transcribed from Loudoun Water and Prince William Water's Annual Comprehensive Financial Reports, which took real annual coverage from 4 of 25 rows to 34 of 50. <code>fetch_data.py --verify-acfr</code> downloads each source PDF and asserts every transcribed figure appears in it verbatim, so a typo in the manifest fails loudly instead of silently.</p>
+            <h2 class="article__heading">Fixing the data first</h2>
+            <p>The obvious data source was USGS public supply withdrawal data, but it only had 4 years of real data per county. For Prince William, it also included Fairfax Water's regional withdrawal from the Occoquan, which was about 2.5 times the water the county actually received. I replaced it with the amount of water actually delivered, which I copied by hand from the annual financial reports of Loudoun Water and Prince William Water. That raised the real yearly coverage from 4 of 25 rows to 34 of 50. The script <code>fetch_data.py --verify-acfr</code> downloads each source PDF and checks that every number I copied appears in it exactly, so a typo causes a clear error.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
@@ -87,19 +87,19 @@
               <text x="232" y="204" font-family="var(--font-mono)" font-size="11" fill="var(--color-text-primary)">SARIMAX + bootstrap · ~30%</text>
               <text x="24" y="234" font-family="var(--font-mono)" font-size="10" fill="var(--color-text-muted)">Faded band marks the 88-92% target zone neither method reaches.</text>
             </svg>
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Every model clears the point-forecast bar. No interval method clears the coverage bar.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Every model met the accuracy target for the main forecast, but none of the interval methods met the coverage target.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">Switching from quantile regression to SARIMAX made interval coverage worse, not better.<small>14-20 real annual points per county isn't enough to calibrate a 90% interval, and no model choice fixes a sample-size problem.</small></blockquote>
+          <blockquote class="pull-quote reveal">Switching from quantile regression to SARIMAX made interval coverage worse.<small>With only 14 to 20 real data points per county, there isn't enough data to calibrate a 90% interval, and changing the model can't fix that.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Converged doesn't mean identified</h2>
-            <p>SARIMAX reported clean convergence on every county, no warning, no error. The exogenous coefficients, capacity, temperature, rate, told a different story: standard errors at or near zero and <code>nan</code>, meaning the likelihood had no real curvature in that block. The same small-sample signature shows up in the quantile models, where the coefficient on capacity flips sign between the 5th and 95th percentile fits, and the interval itself crosses its own bounds (Q05 &gt; Q95) on 11 of 22 folds. Because the exogenous terms don't identify, the 2024-2030 forecast runs as an exog-free ARIMA with no drift. It comes out near-flat, likely an underestimate against 2-4%/yr historical growth, but a flat number I can stand behind beats a confident one I can't.</p>
+            <h2 class="article__heading">When the model looks fine but isn't</h2>
+            <p>SARIMAX converged for every county without any warnings or errors. But the coefficients for capacity, temperature, and rate had standard errors at or near zero, along with some <code>nan</code> values, which means the model couldn't actually estimate them. The quantile models showed the same small sample problem. The coefficient on capacity flipped sign between the 5th and 95th percentile models, and the lower bound of the interval was higher than the upper bound (Q05 &gt; Q95) in 11 of 22 folds. Because those extra variables couldn't be estimated reliably, the 2024 to 2030 forecast uses a simple ARIMA model without them and without drift. The result is nearly flat and is probably too low compared to the 2 to 4 percent yearly growth in the past, but I'd rather report a number I can support than one that only looks confident.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">A risk flag that only half-works</h2>
-            <p>A county-year is flagged high-risk at or above the 75th percentile of that county's real history. Across 22 backtest folds that scores 0.78 precision and 0.78 recall, which reads fine until you split it: Loudoun trips the flag in every scenario and every forecast year, so it never actually discriminates there. The flag only does useful work for Prince William's efficiency scenario. The report says that directly instead of letting an aggregate 0.78 stand in for a metric that's silently useless for half its counties.</p>
+            <h2 class="article__heading">A risk flag that only works for one county</h2>
+            <p>A county is flagged as high risk for a year if demand is at or above the 75th percentile of that county's history. Across 22 backtest folds, the flag scores 0.78 precision and 0.78 recall. That looks good overall, but Loudoun gets flagged in every scenario and every year, so the flag doesn't tell you anything useful there. It only works well for Prince William's efficiency scenario. The report explains this directly instead of letting the overall 0.78 hide it.</p>
           </section>
 
           <div class="tag-list reveal">

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Pandas vs Polars - Terrance Luangrath</title>
-  <meta name="description" content="A benchmark of pandas against Polars on NYC taxi data, each operation run 100 times. Polars loaded CSVs 15x faster with 10% less memory.">
+  <meta name="description" content="A comparison of pandas and Polars on NYC taxi data, run enough times to trust the results, to see when the choice of library matters and when it doesn't.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/pandas-vs-polars-benchmark/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pandas vs Polars - Terrance Luangrath">
-  <meta property="og:description" content="A benchmark of pandas against Polars on NYC taxi data, each operation run 100 times. Polars loaded CSVs 15x faster with 10% less memory.">
+  <meta property="og:description" content="A comparison of pandas and Polars on NYC taxi data, run enough times to trust the results, to see when the choice of library matters and when it doesn't.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/pandas-vs-polars-benchmark/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -55,23 +55,23 @@
 
         <article class="article">
           <h1 class="article__title reveal">Pandas vs Polars</h1>
-          <p class="article__hook reveal">A head-to-head on NYC taxi data, run enough times to actually trust the numbers, to find where the library choice pays off and where it just doesn't matter.</p>
+          <p class="article__hook reveal">A comparison of pandas and Polars on NYC taxi data, run enough times to trust the results, to see when the choice of library matters and when it doesn't.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The setup</h2>
-            <p>I took fifty thousand NYC Yellow Taxi trip records and put pandas and Polars through the same set of typical data-processing tasks. To keep the comparison honest, every operation ran a hundred times, so the reported timings reflect steady behavior rather than a lucky first pass.</p>
+            <h2 class="article__heading">How I tested it</h2>
+            <p>I used 50,000 NYC Yellow Taxi trip records and ran the same set of common data processing tasks in pandas and Polars. To make the comparison fair, I ran every operation 100 times, so the timings show typical performance instead of one lucky run.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">15× faster CSV loads - 0.0032s versus 0.0463s.<small>Rust-based multithreaded parsing, with identical analytical output.</small></blockquote>
+          <blockquote class="pull-quote reveal">Polars loaded CSV files about 15 times faster, 0.0032 seconds compared to 0.0463 seconds.<small>Its multithreaded parser is written in Rust, and both libraries gave the same results.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">What I found</h2>
-            <p>Polars loaded CSVs about fifteen times faster than pandas, thanks to its Rust-based multithreaded parser. Both libraries produced identical analytical results, so the speed came at no cost to correctness. Polars also used roughly ten percent less memory, 8.34 megabytes against 9.25, because of its Arrow-native columnar storage. The gap narrowed on small operations and widened on larger ones.</p>
+            <h2 class="article__heading">Results</h2>
+            <p>Polars loaded CSV files about 15 times faster than pandas because of its multithreaded parser written in Rust. Both libraries gave the same results, so the speed didn't come at the cost of accuracy. Polars also used about 10 percent less memory, 8.34 MB compared to 9.25 MB, because it stores data in Arrow's columnar format. The difference was small on simple operations and larger on bigger ones.</p>
           </section>
 
           <section class="article__section reveal">
             <h2 class="article__heading">When it's worth switching</h2>
-            <p>I wasn't trying to crown a winner. I wanted to know when the choice of library matters and when it doesn't. On a small one-off script, the difference disappears. On a pipeline that touches real volume repeatedly, it compounds into something you can feel.</p>
+            <p>I wasn't trying to pick a winner. I wanted to know when the choice of library matters and when it doesn't. For a small one-time script, the difference is barely noticeable. For a pipeline that processes a lot of data again and again, the speed difference adds up.</p>
           </section>
 
           <div class="tag-list reveal">

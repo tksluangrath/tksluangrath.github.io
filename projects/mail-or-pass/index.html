@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Worth Mailing - Terrance Luangrath</title>
-  <meta name="description" content="A model's 0.8 should mean an 80% chance of donating. It usually doesn't. Calibrating logistic regression, random forest, and XGBoost with Platt/isotonic/temperature scaling, and pricing the fix in real dollars.">
+  <meta name="description" content="A charity sends 82,000 mailers at $2 each to households that might donate, and it picks who gets one based on a model's predicted probability.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/mail-or-pass/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Worth Mailing - Terrance Luangrath">
-  <meta property="og:description" content="A model's 0.8 should mean an 80% chance of donating. It usually doesn't. Calibrating logistic regression, random forest, and XGBoost with Platt/isotonic/temperature scaling, and pricing the fix in real dollars.">
+  <meta property="og:description" content="A charity sends 82,000 mailers at $2 each to households that might donate, and it picks who gets one based on a model's predicted probability.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/mail-or-pass/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -54,23 +54,23 @@
 
         <article class="article">
           <h1 class="article__title reveal">Worth Mailing</h1>
-          <p class="article__hook reveal">A charity sends 82,000 mailers at $2 each to households that might donate, ranked by a model's predicted probability. That only works if a score of 0.8 really means an 80% chance of donating. This project measures that gap on the KDD98 charity mailing dataset, corrects it with three calibration methods across three model families, and checks whether the fix is worth the compute it costs to produce.</p>
+          <p class="article__hook reveal">A charity sends 82,000 mailers at $2 each to households that might donate, and it picks who gets one based on a model's predicted probability. That only works if a score of 0.8 really means an 80% chance of donating. This project measures how far off those probabilities are using the KDD98 charity mailing dataset, fixes them with three calibration methods on three types of models, and checks whether the improvement is worth the extra compute.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Same dataset, three models, three fixes</h2>
-            <p>Logistic regression, random forest, and XGBoost are trained on the same 82,318-household KDD Cup 1998 dataset, then each is corrected with Platt scaling, isotonic regression, and temperature scaling, a 3x4 grid of before-and-after Expected Calibration Error. Logistic regression comes out well-calibrated on its own; the tree-based models don't, and not by the same amount or in the same shape.</p>
+            <h2 class="article__heading">Models and calibration methods</h2>
+            <p>I trained logistic regression, random forest, and XGBoost on the same KDD Cup 1998 dataset of 82,318 households. Then I calibrated each one with Platt scaling, isotonic regression, and temperature scaling, and compared the Expected Calibration Error before and after in a 3 by 4 grid. Logistic regression was already well calibrated on its own. The tree-based models were not, and they were off by different amounts and in different ways.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/mail_or_pass_top_features.png" alt="Three histograms comparing donors and non-donors across prior gift amount features, the strongest predictors of donation" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised);background:#fff">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The three features most correlated with donation, split by class, all prior gift amounts. Most of the separating power lives in gift history, not demographics.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The three features most related to donating, split by class. All three are about past gifts, which carry more signal than demographics.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">Isotonic regression cut the random forest's ECE from 0.0334 to 0.0046.<small>Platt scaling helped the same model, but made XGBoost's calibration worse.</small></blockquote>
+          <blockquote class="pull-quote reveal">Isotonic regression lowered the random forest's ECE from 0.0334 to 0.0046.<small>Platt scaling helped the same model but made XGBoost's calibration worse.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Pricing the fix, not just scoring it</h2>
-            <p>A lower ECE number doesn't mean anything to whoever approves the mailing budget, so every calibration result gets translated into a simulated mailing run. At 10,000 pieces, the isotonic-calibrated contact list cost $84.61 less than the uncalibrated one for the same donation revenue; at 100,000 pieces that gap scales to $846.10. Every training and calibration run is also logged with <a href="https://codecarbon.io" target="_blank" rel="noopener">CodeCarbon</a>, so the calibration gain is weighed against the energy it cost to produce, not just reported on its own.</p>
+            <h2 class="article__heading">Putting a dollar value on it</h2>
+            <p>A lower ECE number doesn't mean much to the person who approves the mailing budget, so I turned each calibration result into a simulated mailing campaign. At 10,000 mailers, the list from the isotonic-calibrated model cost $84.61 less than the uncalibrated one for the same donations. At 100,000 mailers, the savings grew to $846.10. I also logged every training and calibration run with <a href="https://codecarbon.io" target="_blank" rel="noopener">CodeCarbon</a>, so the improvement could be compared to the energy it took to get it.</p>
           </section>
 
           <div class="tag-list reveal">

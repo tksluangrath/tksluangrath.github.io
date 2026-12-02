@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Speech Isolation for Keyword Spotting - Terrance Luangrath</title>
-  <meta name="description" content="A study of whether cleaning noise from audio before a model sees it improves keyword spotting. A CNN beat an Audio Spectrogram Transformer in every noise condition.">
+  <meta name="description" content="A research paper that asks a simple question: if you remove noise from audio before a model hears it, does keyword spotting get better?">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/speech-isolation-keyword-spotting/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Speech Isolation for Keyword Spotting - Terrance Luangrath">
-  <meta property="og:description" content="A study of whether cleaning noise from audio before a model sees it improves keyword spotting. A CNN beat an Audio Spectrogram Transformer in every noise condition.">
+  <meta property="og:description" content="A research paper that asks a simple question: if you remove noise from audio before a model hears it, does keyword spotting get better?">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/speech-isolation-keyword-spotting/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -56,25 +56,25 @@
 
         <article class="article">
           <h1 class="article__title reveal">Speech Isolation for Keyword Spotting</h1>
-          <p class="article__hook reveal">A research paper built around one blunt question: if you scrub the noise out of audio before a model ever sees it, does keyword spotting actually get better?</p>
+          <p class="article__hook reveal">A research paper that asks a simple question: if you remove noise from audio before a model hears it, does keyword spotting get better?</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The question, stated plainly</h2>
-            <p>Keyword spotting works fine in a quiet room. The interesting case is a loud one. The intuition a lot of people reach for is to clean the audio first, then classify. For UVA's Deep Learning course I set out to test whether that intuition holds, and when it doesn't.</p>
+            <h2 class="article__heading">The question</h2>
+            <p>Keyword spotting works well in a quiet room, but the real challenge is a noisy one. A common idea is to clean up the audio first and then classify it. For UVA's Deep Learning course, I tested whether that idea actually holds up, and when it doesn't.</p>
           </section>
 
           <section class="article__section reveal">
             <h2 class="article__heading">How we set it up</h2>
-            <p>We trained a CNN and an Audio Spectrogram Transformer on Google Speech Commands v0.02, then tested both under four noise types from the MUSAN corpus at signal-to-noise ratios from 20 dB all the way down to minus 5. Three preprocessing conditions ran against each: no filter at all, a bandpass tuned to the 300 to 3400 Hz speech band, and spectral gating.</p>
-            <p>My share of the paper covered the speech-recognition history, the dataset section, the proposed method, the experiments and evaluation metrics, and the implementation of spectrogram conversion and spectral gating.</p>
+            <p>We trained a CNN and an Audio Spectrogram Transformer on Google Speech Commands v0.02. Then we tested both models with four types of noise from the MUSAN dataset, at signal-to-noise ratios from 20 dB down to minus 5 dB. We tried three preprocessing options for each: no filter, a bandpass filter set to the 300 to 3400 Hz speech range, and spectral gating.</p>
+            <p>My part of the paper covered the history of speech recognition, the dataset section, the proposed method, the experiments and evaluation metrics, and the code for spectrogram conversion and spectral gating.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">94.76% versus 90.52% on clean audio.<small>The CNN beat the transformer in every single condition, clean or noisy.</small></blockquote>
+          <blockquote class="pull-quote reveal">The CNN scored 94.76% on clean audio, compared to 90.52% for the transformer.<small>The CNN did better than the transformer in every condition, with or without noise.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">What the numbers said</h2>
-            <p>The CNN won everywhere, from clean audio down to minus 5 dB with the best filter, where it held 81.94% against the transformer's 77.40%. The single biggest driver of robustness turned out to be noise-augmented training, more than any preprocessing choice. Bandpass filtering gave small, consistent gains for both models. Spectral gating helped the CNN a little and hurt the transformer badly, dropping it as much as 5.67 points at the noisiest setting, because the subtraction artifacts get amplified at the transformer's finer spectral resolution.</p>
-            <p>The takeaway is one I keep coming back to: you cannot choose a preprocessing strategy without knowing what runs downstream of it. A filter that helps one architecture can actively hurt another.</p>
+            <h2 class="article__heading">Results</h2>
+            <p>The CNN won in every setting, from clean audio down to minus 5 dB with the best filter, where it scored 81.94% compared to 77.40% for the transformer. The biggest factor in handling noise was training with noisy audio, which mattered more than any preprocessing step. The bandpass filter gave small, steady improvements for both models. Spectral gating helped the CNN a little but hurt the transformer, lowering its accuracy by as much as 5.67 points at the noisiest setting. That's because the artifacts left by gating get amplified by the transformer's finer view of the spectrogram.</p>
+            <p>The main thing I learned is that you can't pick a preprocessing method without knowing which model comes after it. A filter that helps one model can hurt another.</p>
           </section>
 
           <div class="tag-list reveal">

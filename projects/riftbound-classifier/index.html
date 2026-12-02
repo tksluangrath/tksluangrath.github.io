@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Riftbound Classifier - Terrance Luangrath</title>
-  <meta name="description" content="Identify a Riftbound TCG card from a phone photo. Matching photos to reference images with zero training beat a version trained specifically for the job and a version that also reads the card's name, tested with statistics built for a dataset too small for the usual formulas.">
+  <meta name="description" content="You give the app a photo of a physical Riftbound card, and it returns its five best guesses in order. The default method doesn't need any training.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/riftbound-classifier/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Riftbound Classifier - Terrance Luangrath">
-  <meta property="og:description" content="Identify a Riftbound TCG card from a phone photo. Matching photos to reference images with zero training beat a version trained specifically for the job and a version that also reads the card's name, tested with statistics built for a dataset too small for the usual formulas.">
+  <meta property="og:description" content="You give the app a photo of a physical Riftbound card, and it returns its five best guesses in order. The default method doesn't need any training.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/riftbound-classifier/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -56,16 +56,16 @@
 
         <article class="article">
           <h1 class="article__title reveal">Riftbound Classifier</h1>
-          <p class="article__hook reveal">Give it a photo of a physical Riftbound card and it hands back its five best guesses, ranked. The default method needs no training: it turns every reference image into a list of numbers describing what it looks like, does the same to your photo, and returns the closest matches. Two "smarter" versions on top of that, one trained specifically on these cards, one that also reads the card's printed name, both made things worse on real photos. And too few physical cards to build a proper test set meant learning statistics built for small samples instead of my usual defaults.</p>
+          <p class="article__hook reveal">You give the app a photo of a physical Riftbound card, and it returns its five best guesses in order. The default method doesn't need any training. It turns every reference image into a list of numbers that describe how it looks, does the same for your photo, and returns the closest matches. I also tried two other versions, one trained on these specific cards and one that also reads the printed card name, and both did worse on real photos. I didn't have many real photos to test with, so I also had to learn statistical methods made for small samples.</p>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/riftbound-classifier-demo.gif" alt="Streamlit demo identifying a Riftbound card from an uploaded photo" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The demo app, showing its top five guesses ranked by how closely each one matches the photo.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The demo app showing its top five guesses, ranked by how closely each one matches the photo.</figcaption>
           </figure>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Three ways to guess, and the simple one won</h2>
-            <p>Method one runs every reference image through ResNet18, an image model already trained on millions of unrelated photos, turning each card into a list of numbers and returning whichever reference cards are numerically closest to your photo. No training on Riftbound cards at all. Method two retrains that model's last layer specifically on these 75 cards. Method three keeps method one's guess but blends in a second opinion: OCR reading the printed card name. On real photos, method one got the right card in its top five about 93% of the time. Method two, the one I actually trained, barely beat a coin flip at 6-11% accuracy, two passes over a handful of photos per card isn't enough to learn anything real. Method three, the one I expected to help, dropped to about 51%.</p>
+            <h2 class="article__heading">Three approaches, and the simplest one worked best</h2>
+            <p>The first method runs every reference image through ResNet18, an image model that was already trained on millions of unrelated photos. It turns each card into a list of numbers and returns the reference cards that are closest to your photo, with no training on Riftbound cards at all. The second method retrains the last layer of that model on these 75 cards. The third method starts with the first method's guess and adds OCR, which reads the printed card name. On real photos, the first method had the right card in its top five about 93% of the time. The second method only reached 6 to 11% accuracy, because two passes over a few photos per card wasn't enough for it to learn anything useful. The third method, which I expected to help, dropped to about 51%.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
@@ -102,19 +102,19 @@
               <text x="566" y="244" font-family="var(--font-mono)" font-size="18" font-weight="600" fill="var(--color-text-secondary)">51%</text>
               <text x="566" y="260" font-family="var(--font-mono)" font-size="10" fill="var(--color-text-muted)">regressed</text>
             </svg>
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Same input photo, three ways to guess the card, and how each one actually did on real photos.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The same photo run through all three methods, and how each one did on real photos.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">Adding a second opinion dropped real-photo accuracy from ~93% to ~51%.<small>Left in the code anyway, turned off by default, so the failure stays visible instead of disappearing.</small></blockquote>
+          <blockquote class="pull-quote reveal">Adding OCR dropped accuracy on real photos from about 93% to about 51%.<small>I left it in the code but turned it off by default, so the result stays visible.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Why reading the card's name made things worse</h2>
-            <p>The OCR step wasn't obviously broken on its own, I'd tuned it to catch a few more names without losing the ones it already read fine. The trouble showed up once combined: it would sometimes land on a plausible-looking name, confident enough for my code to trust it, and still wrong enough to outweigh a correct image match, a mistake a person glancing at that crop would never make. Left in the code, off by default, since real phone photos might behave differently than the listing photos I tested on. Better to keep a failed idea visible than bury it.</p>
+            <h2 class="article__heading">Why reading the card name made it worse</h2>
+            <p>The OCR step worked fine on its own. I had tuned it to read a few more names without missing the ones it already read correctly. The problem showed up when it was combined with image matching. Sometimes it read a name that looked reasonable and was confident enough for my code to trust, but it was wrong, and that outweighed a correct image match. A person looking at the same image would not make that mistake. I left the OCR step in the code but turned it off by default, since real phone photos might behave differently than the listing photos I tested with.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Not enough cards, so eBay filled the gap</h2>
-            <p>Clean product photos are easy to find at <a href="https://tcgodds.com/riftbound/origins/cards/" target="_blank" rel="noopener">tcgodds.com</a>, but I don't own enough physical cards to build a real-world test set myself. Messy real-life photos came from marketplace and Reddit listings instead, leaving about five to eight per card, too few for the confidence-interval math most people default to. So <code>evaluate.py</code> uses versions built for small samples: one for per-card accuracy, a resampling trick for the overall estimate, and a paired comparison for testing two models on the same photos. <code>test_pipeline.py</code> also checks that no photo used for testing ever leaks into the training set, since that would make every accuracy number meaningless.</p>
+            <h2 class="article__heading">Finding test photos</h2>
+            <p>Clean product photos are easy to find at <a href="https://tcgodds.com/riftbound/origins/cards/" target="_blank" rel="noopener">tcgodds.com</a>, but I don't own enough physical cards to build a real test set myself. Instead, I used real photos from marketplace and Reddit listings, which gave me about five to eight photos per card. That's too few for the usual confidence interval methods. So <code>evaluate.py</code> uses methods designed for small samples, one for per-card accuracy, a resampling method for the overall estimate, and a paired test for comparing two models on the same photos. <code>test_pipeline.py</code> also checks that no test photo ends up in the training set, since that would make the accuracy numbers meaningless.</p>
           </section>
 
           <div class="tag-list reveal">

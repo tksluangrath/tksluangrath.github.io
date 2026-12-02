@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>AURA-ED - Terrance Luangrath</title>
-  <meta name="description" content="An LLM that turns raw emergency-department data into structured clinical risk summaries, built on 118,385 Stanford MC-MED encounters.">
+  <meta name="description" content="For a team project, we built a system that uses a large language model to read raw emergency department data and write the kind of risk summary a doctor usually puts together in their head.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/aura-ed/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AURA-ED - Terrance Luangrath">
-  <meta property="og:description" content="An LLM that turns raw emergency-department data into structured clinical risk summaries, built on 118,385 Stanford MC-MED encounters.">
+  <meta property="og:description" content="For a team project, we built a system that uses a large language model to read raw emergency department data and write the kind of risk summary a doctor usually puts together in their head.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/aura-ed/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -53,24 +53,24 @@
 
         <article class="article">
           <h1 class="article__title reveal">AURA-ED</h1>
-          <p class="article__hook reveal">An LLM that reads raw emergency-department data and writes the risk summary a clinician usually assembles in their head while running between rooms.</p>
+          <p class="article__hook reveal">For a team project, we built a system that uses a large language model to read raw emergency department data and write the kind of risk summary a doctor usually puts together in their head.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">What eats an ED physician's day</h2>
-            <p>Emergency physicians spend roughly a fifth of their week on indirect work: documentation, chart review, the reading and re-reading that never touches a patient directly. Most of the AI aimed at this problem transcribes. It writes down what was said. It does not tell you what any of it means. For a team project in UVA's Healthcare for Data Science course, we wanted to see how far past transcription a language model could actually go.</p>
+            <h2 class="article__heading">The problem</h2>
+            <p>Emergency physicians spend about a fifth of their week on indirect work like documentation and chart review, which takes time away from patients. Most AI tools for this problem focus on transcription, which means they write down what was said but don't explain what it means. For our project in UVA's Healthcare for Data Science course, we wanted to see whether a language model could go further and actually summarize a patient's risk.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">22% of an ED physician's week goes to documentation and chart review.<small>Most tools transcribe. We wanted one that could summarize.</small></blockquote>
+          <blockquote class="pull-quote reveal">About 22% of an emergency physician's week goes to documentation and chart review.<small>We wanted a tool that could summarize patient risk instead of only transcribing.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The synthesis, done by a model</h2>
-            <p>We built an ingestion pipeline that pulls triage vitals, lab results, comorbidity scores, and demographics from 118,385 Stanford ED encounters in the MC-MED dataset. On top of it sits a language model that generates structured risk narratives for the conditions where minutes matter: sepsis, acute kidney injury, stroke, pulmonary embolism, acute coronary syndrome, heart failure.</p>
-            <p>Between the raw data and the model, a clinical flagging layer maps continuous vitals to categorical risk levels and turns cryptic ICD codes into readable comorbidity categories. A Tableau dashboard sits alongside for exploratory risk analysis. We scored the output on three axes, not one: predictive accuracy, hallucination rate, and equity across demographic groups.</p>
+            <h2 class="article__heading">What we built</h2>
+            <p>We built a pipeline that pulls triage vitals, lab results, comorbidity scores, and demographics from 118,385 emergency visits in Stanford's MC-MED dataset. A language model then uses that data to write structured risk summaries for conditions where quick treatment matters, including sepsis, acute kidney injury, stroke, pulmonary embolism, acute coronary syndrome, and heart failure.</p>
+            <p>Before the data reaches the model, a flagging step turns vital signs into risk levels and converts ICD codes into comorbidity categories that people can read. We also built a Tableau dashboard for exploring risk in the data. We evaluated the summaries in three ways, which were predictive accuracy, how often the model made things up, and whether results were fair across demographic groups.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Why preprocessing was the real project</h2>
-            <p>The model was the visible part. The work was everything upstream of it. Before an LLM could say anything clinically accurate, the data needed outlier filtering, threshold checks against physiological norms, and a translation layer that turned column headers no human would recognize into actual medical terminology. Get that wrong and the model produces fluent, confident nonsense. Getting it right is most of what made the summaries trustworthy.</p>
+            <h2 class="article__heading">Why the data preparation mattered most</h2>
+            <p>Most of the work happened before the model ever saw the data. We had to filter outliers, check values against normal medical ranges, and translate unclear column names into real medical terms. If that step is wrong, the model can write summaries that sound confident but are wrong. Getting the data right is what made the summaries trustworthy.</p>
           </section>
 
           <div class="tag-list reveal">

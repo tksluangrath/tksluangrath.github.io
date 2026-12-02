@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Energy Demand Forecasting - Terrance Luangrath</title>
-  <meta name="description" content="An XGBoost time-series model predicting hourly electricity demand for American Electric Power across 14 years of data, at 1,644 MW RMSE.">
+  <meta name="description" content="A time series model that predicts hourly electricity demand for American Electric Power, trained on more than ten years of data.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/energy-demand-forecasting/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Energy Demand Forecasting - Terrance Luangrath">
-  <meta property="og:description" content="An XGBoost time-series model predicting hourly electricity demand for American Electric Power across 14 years of data, at 1,644 MW RMSE.">
+  <meta property="og:description" content="A time series model that predicts hourly electricity demand for American Electric Power, trained on more than ten years of data.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/energy-demand-forecasting/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -51,23 +51,23 @@
 
         <article class="article">
           <h1 class="article__title reveal">Energy Demand Forecasting</h1>
-          <p class="article__hook reveal">A time-series model that predicts hourly electricity demand for American Electric Power, trained on more than a decade of history.</p>
+          <p class="article__hook reveal">A time series model that predicts hourly electricity demand for American Electric Power, trained on more than ten years of data.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Fourteen years of hours</h2>
-            <p>The model trained on hourly demand from 2004 through 2018, about 121,000 observations. That much history holds every rhythm the grid runs on: the daily peak and trough, the weekly work cycle, the long seasonal swing between summer cooling and winter heating.</p>
+            <h2 class="article__heading">The data</h2>
+            <p>The model was trained on hourly demand from 2004 through 2018, which is about 121,000 data points. That covers the daily highs and lows, the weekly work schedule, and the seasonal changes between summer cooling and winter heating.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Teaching time to a tree</h2>
-            <p>XGBoost has no built-in sense of time, so I gave it one through features: hour of day, day of week, month, and lag variables that let it look back at recent demand. Those temporal features are what let the model pick up the seasonal patterns and demand cycles, and they carried it to an RMSE of 1,644 megawatts on typical days.</p>
+            <h2 class="article__heading">Adding time features</h2>
+            <p>XGBoost doesn't understand time on its own, so I added features for the hour of day, day of week, and month, plus lag features that show recent demand. These features helped the model learn the seasonal patterns and daily cycles, and it reached an RMSE of 1,644 megawatts on typical days.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">RMSE of 1,644 MW across 14 years of hourly demand.<small>Solid on the ordinary days, blind to the storms.</small></blockquote>
+          <blockquote class="pull-quote reveal">The model reached an RMSE of 1,644 MW across 14 years of hourly demand.<small>It did well on normal days but missed extreme weather.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Where it broke, and why that's fair</h2>
-            <p>It held up well on ordinary demand and missed the extreme weather events, which is exactly what you would expect: XGBoost does not know a heat wave is coming unless you hand it weather features, and I did not. It is a clean reminder that a model does not "learn" the world. It learns whatever is in the input columns, and nothing else.</p>
+            <h2 class="article__heading">Where it fell short</h2>
+            <p>The model handled normal demand well but missed extreme weather events. That makes sense, because XGBoost can't know a heat wave is coming unless it has weather data, and I didn't include any. A model only learns from the columns you give it.</p>
           </section>
 
           <div class="tag-list reveal">

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Gold Rush Fitness - Terrance Luangrath</title>
-  <meta name="description" content="An Oregon Trail-themed iOS step tracker built at HoosHack 2026. Your steps move a wagon down the trail; miss your goals and you die of dysentery.">
+  <meta name="description" content="An iOS step tracker based on Oregon Trail. When you hit your step goals, your wagon keeps moving.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/gold-rush-fitness/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gold Rush Fitness - Terrance Luangrath">
-  <meta property="og:description" content="An Oregon Trail-themed iOS step tracker built at HoosHack 2026. Your steps move a wagon down the trail; miss your goals and you die of dysentery.">
+  <meta property="og:description" content="An iOS step tracker based on Oregon Trail. When you hit your step goals, your wagon keeps moving.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/gold-rush-fitness/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -51,28 +51,28 @@
 
         <article class="article">
           <h1 class="article__title reveal">Gold Rush Fitness</h1>
-          <p class="article__hook reveal">An Oregon Trail-themed iOS step tracker. Hit your goals and the wagon rolls on. Miss them and you die of dysentery.</p>
+          <p class="article__hook reveal">An iOS step tracker based on Oregon Trail. When you hit your step goals, your wagon keeps moving. If you miss them, your party can die of dysentery.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">One weekend, one wagon</h2>
-            <p>Built at HoosHack 2026, UVA's hackathon, with three teammates over a single weekend. The premise wrote itself: your real step count moves a wagon across the trail, and the game leans all the way into the Oregon Trail bit, dysentery and all. The point was to make a fitness app that a person would actually open twice.</p>
+            <h2 class="article__heading">The idea</h2>
+            <p>We built this at HoosHack 2026, UVA's hackathon, as a team of four over one weekend. Your real step count moves a wagon along the trail, and the app leans into the Oregon Trail theme, including dysentery. We wanted to make a fitness app that people would actually want to open more than once.</p>
           </section>
 
           <section class="article__section reveal">
             <h2 class="article__heading">What it does</h2>
-            <p>It pulls real-time step data straight from Apple HealthKit and drives an animated wagon scene with trail progress and a seven-day step heatmap. Goals come in three tiers: Rest Stop at three thousand steps, Halfway at six, Full Trail at ten. There is hydration logging, party health stats, and a badge system that unlocks at trail milestones.</p>
+            <p>The app pulls step data from Apple HealthKit in real time and shows an animated wagon with your trail progress and a heatmap of your steps over the last seven days. There are three goal levels: Rest Stop at 3,000 steps, Halfway at 6,000, and Full Trail at 10,000. It also has water tracking, health stats for your party, and badges you earn at trail milestones.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/goldrushfitness.png" alt="Gold Rush Fitness app screenshots showing the wagon trail and step tracking" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The wagon moves with your step count; miss the goal and the trail ends early.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The wagon moves along the trail as your step count goes up. If you miss your goal, the trail ends early.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">The whole thing shipped in one weekend.<small>Running on a physical iPhone by Sunday - HealthKit will not run in a simulator.</small></blockquote>
+          <blockquote class="pull-quote reveal">We built and shipped the whole app in one weekend.<small>It ran on a physical iPhone by Sunday, since HealthKit doesn't work in the simulator.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The stack, and the physical-phone catch</h2>
-            <p>React Native and Expo on the front end, FastAPI behind it, PostgreSQL for storage, JWT for auth, and HealthKit wired in through Nitro modules. That last piece forced the whole team onto a physical iPhone, since HealthKit refuses to run in the simulator. Hackathons are their own kind of problem: the scope is deliberately small, the clock is brutal, and the only real success criterion is that something runs by the end of the weekend. This one did.</p>
+            <h2 class="article__heading">How it's built</h2>
+            <p>The front end uses React Native and Expo, with FastAPI on the back end, PostgreSQL for storage, and JWT for login. HealthKit is connected through Nitro modules. Because HealthKit doesn't run in the iOS simulator, the whole team had to test on a real iPhone. At a hackathon the scope has to stay small and the time is short, so the main goal is to have something working by the end of the weekend, and we did.</p>
           </section>
 
           <div class="tag-list reveal">

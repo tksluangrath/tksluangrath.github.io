@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Fraud Detection - Terrance Luangrath</title>
-  <meta name="description" content="An ML pipeline that scans 6.3M+ transactions for fraud at a 0.13% fraud rate, reaching 94% recall and a 0.99 ROC-AUC, deployed live on Azure ML and Azure Container Apps.">
+  <meta name="description" content="This project uses machine learning to find fraud in more than 6.3 million transactions. Fraud is so rare in this data that a model guessing &quot;not fraud&quot; every time would still be 99.87 percent accurate.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/fraud-detection/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fraud Detection - Terrance Luangrath">
-  <meta property="og:description" content="An ML pipeline that scans 6.3M+ transactions for fraud at a 0.13% fraud rate, reaching 94% recall and a 0.99 ROC-AUC, deployed live on Azure ML and Azure Container Apps.">
+  <meta property="og:description" content="This project uses machine learning to find fraud in more than 6.3 million transactions. Fraud is so rare in this data that a model guessing &quot;not fraud&quot; every time would still be 99.87 percent accurate.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/fraud-detection/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -58,33 +58,33 @@
 
         <article class="article">
           <h1 class="article__title reveal">Fraud Detection</h1>
-          <p class="article__hook reveal">An ML pipeline that scans more than 6.3 million transactions for fraud, in a dataset where guessing "not fraud" every single time already scores 99.87 percent.</p>
+          <p class="article__hook reveal">This project uses machine learning to find fraud in more than 6.3 million transactions. Fraud is so rare in this data that a model guessing "not fraud" every time would still be 99.87 percent accurate.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">The trap in the accuracy number</h2>
-            <p>Fraud is 0.13 percent of this data. That one fact poisons the most obvious metric: a model that predicts "not fraud" for every transaction is 99.87 percent accurate and completely worthless, because it never catches the thing you built it to catch. Any honest version of this project has to start by throwing out accuracy as the goal.</p>
+            <h2 class="article__heading">Why accuracy doesn't work here</h2>
+            <p>Only 0.13 percent of the transactions in this data are fraud. Because of that, accuracy is a misleading number. A model that labels every transaction as "not fraud" would be 99.87 percent accurate, but it would never catch any fraud. So instead of accuracy, I focused on recall, which measures how much of the actual fraud the model finds.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">94% recall and a 0.99 ROC-AUC - at a 0.13% fraud rate.<small>Where a do-nothing model already scores 99.87%.</small></blockquote>
+          <blockquote class="pull-quote reveal">The final model finds 94% of fraud cases and has a 0.99 ROC-AUC.<small>That's on data where only 0.13% of transactions are fraud.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Getting to useful recall</h2>
-            <p>I spent real time on exploratory analysis before touching a model, mostly to learn what fraud actually looks like in the data rather than assuming. The imbalance itself I handled with class weighting on a logistic regression, which tells the model to take the rare class seriously without blindly oversampling everything and distorting the distribution. Measured on all 6,362,620 rows, the model holds 0.938 mean recall across 5-fold stratified CV and 0.943 recall on the held-out test set, at a 0.990 ROC-AUC. Precision at the default threshold is only 2.2% - the cost of weighting for a class this rare - so the API returns the raw fraud probability rather than a hard block, keeping that tradeoff visible to the caller.</p>
+            <h2 class="article__heading">How I built it</h2>
+            <p>Before building a model, I spent time exploring the data to see what fraud actually looks like. To deal with how rare fraud is, I used class weighting on a logistic regression. This tells the model to pay more attention to the fraud cases without creating fake samples that would change the data. Across all 6,362,620 rows, the model averages 0.938 recall in 5-fold stratified cross-validation and 0.943 recall on the held-out test set, with a 0.990 ROC-AUC. Precision at the default threshold is only 2.2%, which is the tradeoff that comes with weighting such a rare class. Because of that, the API returns the fraud probability instead of a simple yes or no, so whoever uses it can decide where to draw the line.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">From local demo to a live endpoint</h2>
-            <p>What started as coursework with a local model and a Streamlit demo is now a cloud-deployed HTTPS scoring API: training and model registry on Azure ML, served from Azure Container Apps. The local run and the Azure ML job produce identical numbers - deterministic, logged via MLflow - so what you see below is exactly what's running.</p>
+            <h2 class="article__heading">Deploying it</h2>
+            <p>This started as a class project with a local model and a Streamlit demo. I later turned it into an HTTPS scoring API, with training and the model registry on Azure ML and the API running on Azure Container Apps. The local run and the Azure ML run produce the same numbers, and both are logged with MLflow, so the results on this page match what is deployed.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/fraud_detection_app.png" alt="Real-time fraud detection interface" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The Streamlit interface for real-time fraud predictions.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The Streamlit app for checking transactions in real time.</figcaption>
           </figure>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">What was actually hard</h2>
-            <p>Fitting the classifier was the easy part. The hard part was the class imbalance: getting useful recall when fraud is about a tenth of a percent of the data. That's where most of my time went, and it's the part I'd reuse on the next imbalanced problem.</p>
+            <h2 class="article__heading">What I learned</h2>
+            <p>Training the classifier was the easy part. Most of my time went into handling the class imbalance and getting useful recall when fraud is only about a tenth of a percent of the data. That is also the part I expect to reuse on future projects with rare events.</p>
           </section>
 
           <div class="tag-list reveal">

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Haiti Disaster Relief - Terrance Luangrath</title>
-  <meta name="description" content="Training classifiers to detect blue-tarp shelters in aerial imagery so aid groups could reach displaced people faster. 99% recall across six compared models.">
+  <meta name="description" content="We trained models to find temporary shelters, which were mostly blue tarps, in aerial images after the Haiti earthquake.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/haiti-disaster-relief/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Haiti Disaster Relief - Terrance Luangrath">
-  <meta property="og:description" content="Training classifiers to detect blue-tarp shelters in aerial imagery so aid groups could reach displaced people faster. 99% recall across six compared models.">
+  <meta property="og:description" content="We trained models to find temporary shelters, which were mostly blue tarps, in aerial images after the Haiti earthquake.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/haiti-disaster-relief/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -56,28 +56,28 @@
 
         <article class="article">
           <h1 class="article__title reveal">Haiti Disaster Relief</h1>
-          <p class="article__hook reveal">Training models to spot temporary shelters - blue tarps - in aerial imagery, so aid groups could find displaced people faster after the earthquake.</p>
+          <p class="article__hook reveal">We trained models to find temporary shelters, which were mostly blue tarps, in aerial images after the Haiti earthquake. The goal was to help aid groups find displaced people faster.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Why recall, not precision</h2>
-            <p>The whole problem hinges on which mistake you are willing to make. A false positive sends someone to check a spot with no shelter; a false negative means a group of displaced people never gets found. When the cost of a miss is measured in people rather than wasted clicks, recall becomes the metric that matters, and that decision shaped everything downstream.</p>
+            <h2 class="article__heading">Why we focused on recall</h2>
+            <p>The key question was which kind of mistake is worse. A false positive means someone checks a spot that has no shelter. A false negative means a group of displaced people doesn't get found. Since missing people is much worse than a wasted trip, we made recall the main metric, and that choice shaped the rest of the project.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Six models, one job</h2>
-            <p>Working from pixel-level RGB data, I mapped displaced populations across the affected areas and tackled a severe class imbalance, roughly three percent minority, with SMOTE and threshold optimization. Then I put six classifiers against the same task to see which handled it best: linear and quadratic discriminant analysis, k-nearest neighbors, penalized logistic regression, random forest, and a support vector machine.</p>
+            <h2 class="article__heading">Comparing six models</h2>
+            <p>Using pixel-level RGB data, I mapped where displaced people were across the affected areas. Only about three percent of the pixels were shelters, so I used SMOTE and threshold tuning to handle the imbalance. Then I compared six models on the same task: linear discriminant analysis, quadratic discriminant analysis, k-nearest neighbors, penalized logistic regression, random forest, and a support vector machine.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/blue_tarps_confusion.png" alt="Performance comparison across six classification models" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Comparing six classification models for shelter detection.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The six models compared for shelter detection.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">99% recall on blue-tarp detection.<small>When a miss means missing people, recall is the metric that matters.</small></blockquote>
+          <blockquote class="pull-quote reveal">The best model reached 99% recall on blue tarp detection.<small>We chose recall because missing a shelter could mean missing people who need help.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Where it landed</h2>
-            <p>Penalized logistic regression came out ahead, reaching ninety-nine percent recall on blue-tarp detection. The simplest model won. The best model is the one that does well on the metric you actually care about, and here that was recall.</p>
+            <h2 class="article__heading">Results</h2>
+            <p>Penalized logistic regression performed best, with 99% recall on blue tarp detection. It was also one of the simplest models we tried, which showed me that the right model is the one that does best on the metric that matters for the problem.</p>
           </section>
 
           <div class="tag-list reveal">

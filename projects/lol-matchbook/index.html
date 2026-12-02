@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>LoL Matchbook - Terrance Luangrath</title>
-  <meta name="description" content="A local, rank-aware League of Legends matchup assistant that auto-detects your champ-select pick and answers from a precomputed lookup table in under 200ms - no live generation during the 30-second pick timer.">
+  <meta name="description" content="In League of Legends, you have about 30 seconds in champion select to lock in a pick. A model that generates advice on the spot is too slow for that, and it would also compete with the game for your GPU.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/lol-matchbook/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LoL Matchbook - Terrance Luangrath">
-  <meta property="og:description" content="A local, rank-aware League of Legends matchup assistant that auto-detects your champ-select pick and answers from a precomputed lookup table in under 200ms - no live generation during the 30-second pick timer.">
+  <meta property="og:description" content="In League of Legends, you have about 30 seconds in champion select to lock in a pick. A model that generates advice on the spot is too slow for that, and it would also compete with the game for your GPU.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/lol-matchbook/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -55,33 +55,33 @@
 
         <article class="article">
           <h1 class="article__title reveal">LoL Matchbook</h1>
-          <p class="article__hook reveal">Champ select gives you about 30 seconds to lock in a pick. A model generating advice on the spot can't beat that clock, and it has no business fighting the game for GPU while you're trying to play it. So I built a desktop app that watches the League client's local API, detects your matchup the moment it's locked, and answers out of a precomputed lookup table instead of generating anything live.</p>
+          <p class="article__hook reveal">In League of Legends, you have about 30 seconds in champion select to lock in a pick. A model that generates advice on the spot is too slow for that, and it would also compete with the game for your GPU. So I built a desktop app that watches the League client's local API, detects your matchup as soon as it's locked in, and shows advice from a table that was prepared ahead of time.</p>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/lol-matchbook-demo.gif" alt="LoL Matchbook chat interface answering a champ-select matchup question" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The matchup chat panel, mid champ-select.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The matchup chat panel during champion select.</figcaption>
           </figure>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Precompute, don't generate live</h2>
-            <p>That's the whole architecture in one sentence. A background job pulls ranked match data, aggregates it per champion pair, rank, and game phase, and writes early/mid/late-game blurbs to Postgres ahead of time. During an actual game, <code>/advice</code> is just a DB read: under 200ms, no GPU touched, nothing fighting the game for VRAM.</p>
+            <h2 class="article__heading">Preparing advice ahead of time</h2>
+            <p>A background job pulls ranked match data, groups it by champion pair, rank, and game phase, and saves short early, mid, and late game advice to Postgres ahead of time. During a game, the <code>/advice</code> endpoint just reads from the database. It responds in under 200ms and doesn't use the GPU at all.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">Precomputing every same-lane pair at measured throughput would take 104 to 158 days.<small>The fix wasn't a faster model. It was giving up on precomputing everything.</small></blockquote>
+          <blockquote class="pull-quote reveal">Preparing advice for every same-lane matchup would have taken 104 to 158 days.<small>So instead of trying to cover everything, I prepared the most common matchups first.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">6,512 pairs and a tiered fallback</h2>
-            <p>Ranked-only, deduplicated match data puts the same-lane matchup space at 6,512 pairs across rank brackets and game phases. At measured generation throughput, precomputing all of it isn't an overnight job, it's a multi-month one. So instead of chasing more throughput, I split precompute into two tiers: an eager tier covering the top pairs by play volume, sized to whatever refresh window is actually tolerable, and a lazy tier that falls back to a wider rank bracket or an archetype-level blurb on a miss. Misses get logged to a background backfill queue rather than blocking the request. Champ select never waits on generation either way; the tier only changes how fresh the answer is, not how fast it shows up.</p>
-          </section>
-
-          <section class="article__section reveal">
-            <h2 class="article__heading">A fine-tuned model for the part that has to be live</h2>
-            <p>Follow-up questions in the chat panel (<code>/ask</code>) can't be precomputed, since there's no way to know what someone will type. That path runs a LoRA-adapted small model through <code>llama-cpp-python</code>'s GGUF serving, quantized and kept on CPU on purpose so it stays safe to run alongside the game instead of reaching for the same GPU the precompute batch job needs. Getting this working on Windows turned into its own side quest: <code>llama-cpp-python</code> has no prebuilt Windows wheel, so the full backend has to run under WSL2 with a real Ubuntu userspace (Docker Desktop's built-in WSL VM doesn't count). Even that wasn't simple. A fresh Ubuntu install shipped a Python too new for <code>vllm</code> and <code>torch</code> to install against.</p>
+            <h2 class="article__heading">Covering 6,512 matchups</h2>
+            <p>After removing duplicates and keeping only ranked games, there are 6,512 same-lane matchups across rank brackets and game phases. At the speed I measured, generating advice for all of them would take months. So I split the work into two tiers. The first tier covers the most played matchups and is refreshed on a regular schedule. The second tier handles the rest by falling back to advice for a wider rank bracket or a general champion type. When a matchup is missing, it's added to a background queue instead of slowing down the request. Either way, champion select never waits on the model, and the tier only affects how fresh the advice is.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">From dev server pair to a packaged app</h2>
-            <p>The FastAPI backend and React/Vite frontend started as two dev servers you'd run by hand. The last build phase wraps the backend as a Tauri sidecar with the frontend as its webview, so it's one packaged app with launch-on-login now, and you don't have to remember to start two terminals before queueing up.</p>
+            <h2 class="article__heading">Answering follow-up questions</h2>
+            <p>Follow-up questions in the chat panel (<code>/ask</code>) can't be prepared ahead of time, since there's no way to know what someone will ask. For those, the app runs a small LoRA fine-tuned model with <code>llama-cpp-python</code>. It's quantized and runs on the CPU on purpose, so it doesn't compete with the game for the GPU. Getting this working on Windows took extra effort. <code>llama-cpp-python</code> doesn't have a prebuilt Windows package, so the back end has to run in WSL2 with a full Ubuntu install, and Docker Desktop's built-in WSL doesn't work for this. On top of that, a fresh Ubuntu install came with a Python version that was too new for <code>vllm</code> and <code>torch</code>.</p>
+          </section>
+
+          <section class="article__section reveal">
+            <h2 class="article__heading">Packaging it as a desktop app</h2>
+            <p>At first, the FastAPI back end and React and Vite front end were two separate servers that had to be started by hand. In the last phase, I packaged the back end as a Tauri sidecar with the front end as its window. Now it's one app that can start when you log in, so you don't have to open two terminals before playing.</p>
           </section>
 
           <div class="tag-list reveal">

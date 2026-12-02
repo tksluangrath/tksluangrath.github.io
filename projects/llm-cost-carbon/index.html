@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>LLM Cost Ledger - Terrance Luangrath</title>
-  <meta name="description" content="An MCP server that reconciles real LLM inference cost from local usage logs across Claude Code, Codex, OpenCode, Amp, and other CLI tools.">
+  <meta name="description" content="If you use CLI coding agents, it can be hard to tell how much they actually cost. This MCP server answers that by reading the local usage logs from Claude Code, Codex, OpenCode, and Amp and calculating the real inference cost.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/llm-cost-carbon/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LLM Cost Ledger - Terrance Luangrath">
-  <meta property="og:description" content="An MCP server that reconciles real LLM inference cost from local usage logs across Claude Code, Codex, OpenCode, Amp, and other CLI tools.">
+  <meta property="og:description" content="If you use CLI coding agents, it can be hard to tell how much they actually cost. This MCP server answers that by reading the local usage logs from Claude Code, Codex, OpenCode, and Amp and calculating the real inference cost.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/llm-cost-carbon/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -56,23 +56,23 @@
 
         <article class="article">
           <h1 class="article__title reveal">LLM Cost Ledger</h1>
-          <p class="article__hook reveal">An MCP server that answers a question most people running CLI coding agents can't: what is this actually costing me? It reconciles real inference cost from local usage logs across Claude Code, Codex, OpenCode, and Amp.</p>
+          <p class="article__hook reveal">If you use CLI coding agents, it can be hard to tell how much they actually cost. This MCP server answers that by reading the local usage logs from Claude Code, Codex, OpenCode, and Amp and calculating the real inference cost.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Reading logs that already exist</h2>
-            <p>Rather than instrument every tool separately, it leans on <a href="https://github.com/ryoppippi/ccusage" target="_blank" rel="noopener">ccusage</a> to read each CLI's local usage logs, then normalizes that output into a common set of usage records. An adapter layer absorbs the differences between tools; a pricing layer turns normalized usage into an actual dollar figure.</p>
+            <h2 class="article__heading">How it works</h2>
+            <p>Instead of adding tracking to each tool, it uses <a href="https://github.com/ryoppippi/ccusage" target="_blank" rel="noopener">ccusage</a> to read each tool's local usage logs and converts them into one shared format. An adapter layer handles the differences between the tools, and a pricing layer turns the usage into a dollar amount.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">One MCP server, four CLI agents.<small>Claude Code, Codex, OpenCode, and Amp usage reconciled into one cost model.</small></blockquote>
+          <blockquote class="pull-quote reveal">One MCP server covers four CLI agents.<small>Usage from Claude Code, Codex, OpenCode, and Amp is combined into one cost model.</small></blockquote>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/llm_cost_carbon_smoke.gif" alt="Terminal running the ccusage smoke check across five CLI agent sources, each returning OK with a day-row count" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The adapter's smoke check, run live against real local usage logs on this machine.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">A quick test of the adapter, run on real usage logs on my machine.</figcaption>
           </figure>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Cutting scope to hit a deadline</h2>
-            <p>The original plan included carbon and energy modeling alongside cost. With a hard deadline, I cut v1 down to cost only. I wrote the reasoning for that cut into the repo so the carbon piece is easy to pick back up later.</p>
+            <h2 class="article__heading">What I cut</h2>
+            <p>I originally planned to estimate carbon and energy use along with cost. With a hard deadline, I cut the first version down to cost only. I wrote down the reasons in the repo so the carbon part is easy to pick back up later.</p>
           </section>
 
           <div class="tag-list reveal">

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Chest X-Ray Classifier - Terrance Luangrath</title>
-  <meta name="description" content="A Vision Transformer for chest X-ray pneumonia detection with Grad-CAM explainability, served through a FastAPI backend and a React/TypeScript front end.">
+  <meta name="description" content="A web app that detects pneumonia in chest X-rays. A Vision Transformer makes the prediction, and a Grad-CAM heatmap shows which parts of the image influenced it, so you don't have to trust a label on its own.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/vit-gradcam-xray-app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chest X-Ray Classifier - Terrance Luangrath">
-  <meta property="og:description" content="A Vision Transformer for chest X-ray pneumonia detection with Grad-CAM explainability, served through a FastAPI backend and a React/TypeScript front end.">
+  <meta property="og:description" content="A web app that detects pneumonia in chest X-rays. A Vision Transformer makes the prediction, and a Grad-CAM heatmap shows which parts of the image influenced it, so you don't have to trust a label on its own.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/vit-gradcam-xray-app/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -54,23 +54,23 @@
 
         <article class="article">
           <h1 class="article__title reveal">Chest X-Ray Classifier</h1>
-          <p class="article__hook reveal">A web app for chest X-ray pneumonia detection: a Vision Transformer makes the call, and a Grad-CAM heatmap shows exactly which pixels drove it, instead of asking anyone to trust a bare label.</p>
+          <p class="article__hook reveal">A web app that detects pneumonia in chest X-rays. A Vision Transformer makes the prediction, and a Grad-CAM heatmap shows which parts of the image influenced it, so you don't have to trust a label on its own.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Explainability as a first-class feature</h2>
-            <p>The backend runs <code>lxyuan/vit-base-patch16-224-finetuned-chest-xray</code> through a FastAPI <code>/classify</code> endpoint, which returns a prediction label, a confidence score, and a Grad-CAM overlay in under ten seconds. The overlay is the main part of the diagnostic report, next to the raw prediction and the model metadata.</p>
+            <h2 class="article__heading">How it works</h2>
+            <p>The back end runs <code>lxyuan/vit-base-patch16-224-finetuned-chest-xray</code> behind a FastAPI <code>/classify</code> endpoint. In under ten seconds, it returns a prediction, a confidence score, and a Grad-CAM overlay. The overlay is the main part of the report, shown next to the prediction and details about the model.</p>
           </section>
 
-          <blockquote class="pull-quote reveal">A prediction and a heatmap, not just a label.<small>Grad-CAM overlay generated on every classification.</small></blockquote>
+          <blockquote class="pull-quote reveal">Every prediction comes with a heatmap.<small>A Grad-CAM overlay is generated for every image the app classifies.</small></blockquote>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/vit_gradcam_demo.gif" alt="Selecting a chest X-ray from the gallery and viewing the pneumonia classification with Grad-CAM heatmap overlay" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Gallery to diagnosis: selecting an X-ray, classifying it, and reading the Grad-CAM overlay.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Picking an X-ray from the gallery, classifying it, and viewing the Grad-CAM overlay.</figcaption>
           </figure>
 
           <section class="article__section reveal">
             <h2 class="article__heading">The front end</h2>
-            <p>A React 18 + Vite + TypeScript front end wraps the API: an image gallery of curated chest X-rays for one-click testing, a dataset info panel with the train/test/validation split and class distribution, and the diagnostic report itself.</p>
+            <p>The front end is built with React 18, Vite, and TypeScript. It includes a gallery of sample chest X-rays you can test with one click, a panel with details about the dataset such as the train, test, and validation split and class balance, and the report itself.</p>
           </section>
 
           <div class="tag-list reveal">

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Course Recommendation Agent - Terrance Luangrath</title>
-  <meta name="description" content="A recommender that pairs classic algorithms with a LangChain agent on local Llama 3.1, returning prerequisite-aware learning roadmaps over 2,759 courses.">
+  <meta name="description" content="You tell the agent what you want to learn and what you already know, and it gives you a learning plan. The plan includes prerequisite chains, the skills you're missing, and a week-by-week schedule based on courses from Coursera.">
   <link rel="canonical" href="https://tksluangrath.github.io/projects/course-recommendation-agent/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Course Recommendation Agent - Terrance Luangrath">
-  <meta property="og:description" content="A recommender that pairs classic algorithms with a LangChain agent on local Llama 3.1, returning prerequisite-aware learning roadmaps over 2,759 courses.">
+  <meta property="og:description" content="You tell the agent what you want to learn and what you already know, and it gives you a learning plan. The plan includes prerequisite chains, the skills you're missing, and a week-by-week schedule based on courses from Coursera.">
   <meta property="og:url" content="https://tksluangrath.github.io/projects/course-recommendation-agent/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -57,28 +57,28 @@
 
         <article class="article">
           <h1 class="article__title reveal">Course Recommendation Agent</h1>
-          <p class="article__hook reveal">Tell it what you want to learn and what you already know; it hands back a roadmap with prerequisite chains, skill gaps, and a week-by-week schedule. Think of it as a friend who has memorized every course on Coursera.</p>
+          <p class="article__hook reveal">You tell the agent what you want to learn and what you already know, and it gives you a learning plan. The plan includes prerequisite chains, the skills you're missing, and a week-by-week schedule based on courses from Coursera.</p>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Two kinds of recommendation, blended</h2>
-            <p>The engine pairs content-based filtering, using sentence-transformer embeddings in ChromaDB, with collaborative filtering built from item-item and user-user similarity. One side understands what a course is about; the other understands what people like you tend to take next. Together they cover the cases where either alone would fall flat.</p>
+            <h2 class="article__heading">How it recommends courses</h2>
+            <p>The recommendation engine combines two methods. Content-based filtering uses sentence-transformer embeddings stored in ChromaDB to understand what each course covers. Collaborative filtering uses item-item and user-user similarity to suggest what similar learners took next. Using both covers cases where one method on its own would give weak suggestions.</p>
           </section>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">An agent that picks its own tools</h2>
-            <p>A LangChain agent sits on top, backed by Llama 3.1 running locally through Ollama, so there are no API costs. It decides on its own when to call semantic search, skill-gap analysis, prerequisite-chain lookup, or timeline estimation. User profiles persist across sessions, so you do not reintroduce yourself every time. A Streamlit web app and a CLI both front it, and the whole system runs under Docker Compose.</p>
+            <h2 class="article__heading">How the agent works</h2>
+            <p>A LangChain agent runs on top of the engine, using Llama 3.1 locally through Ollama, so there are no API costs. The agent decides when to use semantic search, skill gap analysis, prerequisite lookups, or timeline estimates. User profiles are saved between sessions, so you don't have to start over each time. You can use it through a Streamlit web app or a command line tool, and the whole system runs in Docker Compose.</p>
           </section>
 
           <figure class="reveal" style="margin:var(--space-6) 0">
             <img src="/assets/img/course_recommendation_screen.png" alt="Conversational course recommendation interface" style="border-radius:var(--radius-md);border:1px solid var(--color-surface-raised)">
-            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The conversational front end for planning a personalized learning path.</figcaption>
+            <figcaption style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2)">The chat interface for planning a learning path.</figcaption>
           </figure>
 
-          <blockquote class="pull-quote reveal">2,759 courses, 1,754 skills, 3,682 prerequisite links.<small>Searched, graphed, and reasoned over by a single agent.</small></blockquote>
+          <blockquote class="pull-quote reveal">The agent works across 2,759 courses, 1,754 skills, and 3,682 prerequisite links.<small>It handles search, the prerequisite graph, and tool calls in one place.</small></blockquote>
 
           <section class="article__section reveal">
-            <h2 class="article__heading">Making three systems feel like one</h2>
-            <p>The hard part was never any single component. It was making vector search, prerequisite graphs, and tool-calling read as one coherent system instead of three separate things bolted together. A recommendation is only useful if the ordering makes sense, and the ordering only makes sense if the graph and the search agree with each other.</p>
+            <h2 class="article__heading">The hardest part</h2>
+            <p>None of the individual pieces were especially hard on their own. The challenge was getting vector search, the prerequisite graph, and tool calling to work together as one system. A recommendation is only useful if the courses come in a sensible order, and that only happens when the graph and the search results agree.</p>
           </section>
 
           <div class="tag-list reveal">

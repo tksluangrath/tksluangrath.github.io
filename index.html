@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <title>Terrance Luangrath - Data Scientist &amp; AI Engineer</title>
-  <meta name="description" content="Terrance Luangrath is a Data Scientist &amp; AI Engineer who builds machine learning systems and studies why they work: model behavior, evaluation, and failure modes across healthcare AI, audio/NLP, and LLM agents.">
+  <meta name="description" content="Terrance Luangrath is a data scientist and AI engineer who builds machine learning systems and works to understand why they work. His recent work focuses on large language models and AI agents.">
   <link rel="canonical" href="https://tksluangrath.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Terrance Luangrath - Data Scientist &amp; AI Engineer">
-  <meta property="og:description" content="Terrance Luangrath is a Data Scientist &amp; AI Engineer who builds machine learning systems and studies why they work: model behavior, evaluation, and failure modes across healthcare AI, audio/NLP, and LLM agents.">
+  <meta property="og:description" content="Terrance Luangrath is a data scientist and AI engineer who builds machine learning systems and works to understand why they work. His recent work focuses on large language models and AI agents.">
   <meta property="og:url" content="https://tksluangrath.github.io/">
   <meta property="og:image" content="https://tksluangrath.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -42,8 +42,8 @@
       <div class="wrap">
         <span class="hero__eyebrow anim-item" data-anim="name" style="font-size:var(--text-xs)">Data Scientist &amp; AI Engineer</span>
         <h1 class="hero__name anim-item" data-anim="name" style="font-size:var(--text-3xl)">Terrance Luangrath</h1>
-        <p class="hero__statement anim-item anim-item--up" data-anim="subhead">I build machine learning systems and try to understand why they work.</p>
-        <p class="hero__statement anim-item anim-item--up" data-anim="subhead" style="font-size:var(--text-base);max-width:48ch">My work spans healthcare AI, audio/NLP, and lately mostly LLMs and agents. I'm less interested in whether a model produces an output than in why it behaves the way it does, where it fails, and whether the result deserves to be trusted.</p>
+        <p class="hero__statement anim-item anim-item--up" data-anim="subhead">I'm a data scientist and AI engineer. I build machine learning systems, and I care about understanding why they work.</p>
+        <p class="hero__statement anim-item anim-item--up" data-anim="subhead" style="font-size:var(--text-base);max-width:48ch">I've worked on projects in healthcare, audio, and language processing, and lately most of my work is with large language models and AI agents. When I build something, I want to know how the model behaves, where it makes mistakes, and whether its results can be trusted.</p>
         <div class="hero__ctas">
           <a class="btn btn--primary anim-item anim-item--up" data-anim="cta" href="/projects/">See my work</a>
           <a class="btn btn--ghost anim-item anim-item--up" data-anim="cta" href="/about/#contact">Get in touch</a>
@@ -102,13 +102,13 @@
     <section class="section" aria-label="Featured work" style="padding-top:0">
       <div class="wrap">
         <span class="eyebrow rail reveal">Selected work</span>
-        <h2 class="section-title reveal">Things I've built.</h2>
+        <h2 class="section-title reveal">Some of my recent projects</h2>
         <div class="project-grid">
           <article class="project-card project-card--featured reveal">
             <p class="project-card__meta">Summer 2026 · Agentic tooling</p>
             <h3 class="project-card__title">Tool Concierge</h3>
-            <p class="project-card__desc">A LoRA fine-tune of Qwen3-8B that generates a single MCP tool call - or abstains - instead of hallucinating tool names and malformed arguments.</p>
-            <p class="project-card__metric">75% call accuracy<small>up from 56% pretrain; abstention accuracy more than doubled</small></p>
+            <p class="project-card__desc">I fine-tuned Qwen3-8B with LoRA so it produces one valid MCP tool call, or says that no tool fits, instead of making up tool names or broken arguments.</p>
+            <p class="project-card__metric">75% call accuracy<small>Up from 56% before fine-tuning, and abstention accuracy more than doubled.</small></p>
             <div class="project-card__tags tag-list">
               <span class="tag">PyTorch</span><span class="tag">PEFT/LoRA</span><span class="tag">Qwen3</span>
             </div>
@@ -121,8 +121,8 @@
           <article class="project-card project-card--featured reveal">
             <p class="project-card__meta">July 2026 · NLP pipeline</p>
             <h3 class="project-card__title">Podscope</h3>
-            <p class="project-card__desc">Point it at YouTube videos and it transcribes, segments by topic, summarizes two ways, extracts entities, and graphs what recurs across videos - no paid APIs.</p>
-            <p class="project-card__metric">Zero paid APIs<small>faster-whisper + local Ollama, entities graphed in Neo4j</small></p>
+            <p class="project-card__desc">A pipeline that transcribes YouTube videos, splits them into topics, summarizes each topic, and tracks which people and places come up across videos. Everything runs locally without paid APIs.</p>
+            <p class="project-card__metric">Zero paid APIs<small>Uses faster-whisper and a local Ollama model, with entities stored in Neo4j.</small></p>
             <div class="project-card__tags tag-list">
               <span class="tag">Python</span><span class="tag">spaCy</span><span class="tag">Neo4j</span>
             </div>
@@ -135,8 +135,8 @@
           <article class="project-card project-card--featured reveal">
             <p class="project-card__meta">Spring 2026 · Healthcare AI</p>
             <h3 class="project-card__title">AURA-ED</h3>
-            <p class="project-card__desc">An LLM that turns raw emergency-department data into structured clinical risk summaries - the synthesis a physician does in their head between rooms.</p>
-            <p class="project-card__metric">118,385 encounters<small>Stanford MC-MED, scored for accuracy, hallucination, and equity</small></p>
+            <p class="project-card__desc">A team project where we used an LLM to turn raw emergency department data into structured risk summaries, the kind of summary a doctor usually puts together in their head.</p>
+            <p class="project-card__metric">118,385 encounters<small>From Stanford's MC-MED dataset, scored for accuracy, hallucination, and fairness.</small></p>
             <div class="project-card__tags tag-list">
               <span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Tableau</span>
             </div>
